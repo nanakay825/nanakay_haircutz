@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nana K'ay | Classic Haircuts and Care</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-    
+
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    
+
     <!-- FontAwesome for Social Icons & Arrows -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -77,11 +77,10 @@
     <!-- GALLERY CAROUSEL -->
     <section id="gallery" class="section">
         <h2 class="section-title">THE GAME</h2>
-        
+
         <div class="carousel-wrapper">
-            <!-- Left Arrow Button -->
             <button class="nav-btn prev-gallery"><i class="fas fa-chevron-left"></i></button>
-            
+
             <div class="swiper gallery-swiper">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide"><img src="images/Game1.jpg" alt="Haircut"></div>
@@ -116,8 +115,7 @@
                     <div class="swiper-slide"><img src="images/Game30.jpg" alt="Haircut"></div>
                 </div>
             </div>
-            
-            <!-- Right Arrow Button -->
+
             <button class="nav-btn next-gallery"><i class="fas fa-chevron-right"></i></button>
         </div>
     </section>
@@ -125,9 +123,8 @@
     <!-- PRODUCTS CAROUSEL -->
     <section id="products" class="section">
         <h2 class="section-title">PREMIUM PRODUCTS</h2>
-        
+
         <div class="carousel-wrapper">
-            <!-- Left Arrow Button -->
             <button class="nav-btn prev-product"><i class="fas fa-chevron-left"></i></button>
 
             <div class="swiper products-swiper">
@@ -144,32 +141,31 @@
                         <p class="price">GHC 50</p>
                         <a href="https://wa.me/233543258881?text=Hi%20Nana%20K'ay,%20I%20want%20to%20order%20a%20Derma%20Roller" class="btn-buy" target="_blank">ORDER VIA WHATSAPP</a>
                     </div>
-                     <div class="swiper-slide product-card">
+                    <div class="swiper-slide product-card">
                         <img src="images/kuza.jpg" alt="Kuza Hair Cream">
                         <h3>Kuza Indian Hemp</h3>
                         <p class="price">GHC 40</p>
                         <a href="https://wa.me/233543258881?text=Hi%20Nana%20K'ay,%20I%20want%20to%20order%20Kuza%20Hair%20Cream" class="btn-buy" target="_blank">ORDER VIA WHATSAPP</a>
                     </div>
                 </div>
-            </div> <!-- FIXED: Added missing closing div for swiper -->
+            </div>
 
-            <!-- Right Arrow Button -->
             <button class="nav-btn next-product"><i class="fas fa-chevron-right"></i></button>
-        </div> <!-- FIXED: Added missing closing div for carousel-wrapper -->
+        </div>
     </section>
 
     <!-- BOOKING SECTION -->
     <section id="booking" class="section booking-section">
         <h2 class="section-title">BOOK APPOINTMENT</h2>
         <p class="booking-sub">Open Monday to Sunday, 7:00 AM - 5:00 PM</p>
-        
+
         <div class="form-container">
             <form id="bookingForm">
                 <div class="form-group">
                     <label>Full Name</label>
                     <input type="text" id="name" name="name" required placeholder="eg. Nana K'ay">
                 </div>
-                
+
                 <div class="form-group">
                     <label>Service Type</label>
                     <select id="service" name="service" required>
@@ -196,6 +192,11 @@
                     <input type="time" id="time" name="time" required>
                 </div>
 
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests <span class="optional-tag">(Optional)</span></label>
+                    <textarea id="specialRequests" name="specialRequests" rows="4" maxlength="250" placeholder="Any specific style requests or notes for your barber..."></textarea>
+                </div>
+
                 <button type="submit" class="btn-primary form-btn">CONFIRM BOOKING VIA WHATSAPP</button>
             </form>
         </div>
@@ -205,20 +206,20 @@
     <footer>
         <h3>NANA K'AY</h3>
         <p class="footer-slogan">Classic Haircuts and Care</p>
-        
+
         <div class="footer-contact">
             <p><i class="fas fa-phone-alt"></i> 0543258881</p>
             <p><i class="fas fa-map-marker-alt"></i> Ashaiman-Lebanon Z2. E378, Manko St. GB-050-5600</p>
             <p><i class="fas fa-envelope"></i> samuelboateng825@gmail.com</p>
         </div>
-        
+
         <div class="socials">
             <a href="https://instagram.com/nana_k4y_" target="_blank"><i class="fab fa-instagram"></i></a>
             <a href="https://tiktok.com/@nana_k4y" target="_blank"><i class="fab fa-tiktok"></i></a>
             <a href="https://facebook.com/NanaK'ay" target="_blank"><i class="fab fa-facebook-f"></i></a>
             <a href="https://twitter.com/nana_k4y" target="_blank"><i class="fab fa-twitter"></i></a>
         </div>
-        
+
         <p class="copyright">&copy; 2026 NANA K'AY. THE GAME.</p>
     </footer>
 

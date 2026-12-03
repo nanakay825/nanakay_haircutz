@@ -12,15 +12,14 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
-// 2. INITIALIZE SWIPERS (FLAT SLIDERS WITH BUTTONS)
+// 2. INITIALIZE SWIPERS
 
 // Gallery Slider
 var gallerySwiper = new Swiper(".gallery-swiper", {
-    slidesPerView: "auto", // Shows the centered slide and edges of next
+    slidesPerView: "auto",
     centeredSlides: true,
     spaceBetween: 20,
     loop: true,
-    // Connect the buttons
     navigation: {
         nextEl: ".next-gallery",
         prevEl: ".prev-gallery",
@@ -32,18 +31,29 @@ var productsSwiper = new Swiper(".products-swiper", {
     slidesPerView: 1,
     spaceBetween: 20,
     loop: true,
-    // Connect the buttons
     navigation: {
         nextEl: ".next-product",
         prevEl: ".prev-product",
     },
     breakpoints: {
-        768: { slidesPerView: 2 }, // Tablet: 2 products
-        1024: { slidesPerView: 3 } // Desktop: 3 products
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
     }
 });
 
-// 3. BOOKING FORM LOGIC
+// RESTRICT DATE PICKER TO TODAY AND FUTURE
+const dateInput = document.getElementById('date');
+const today = new Date();
+// Format today's date as YYYY-MM-DD for the HTML input
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth() + 1).padStart(2, '0');
+const dd = String(today.getDate()).padStart(2, '0');
+const todayString = `${yyyy}-${mm}-${dd}`;
+
+// Set the minimum allowed date
+dateInput.setAttribute('min', todayString);
+
+// 3. BOOKING FORM - HOME SERVICE TOGGLE
 const serviceSelect = document.getElementById('service');
 const locationGroup = document.getElementById('location-group');
 const locationInput = document.getElementById('location');
@@ -55,44 +65,53 @@ serviceSelect.addEventListener('change', function() {
     } else {
         locationGroup.classList.add('hidden');
         locationInput.removeAttribute('required');
-        locationInput.value = ''; 
+        locationInput.value = '';
     }
 });
 
 // 4. FORM SUBMISSION
 const bookingForm = document.getElementById('bookingForm');
-const scriptURL = 'https://script.google.com/macros/s/AKfycbwmE3LzgM4vD9j51o-xq6HJOGUwhgu8Wn8bIhpGxaJ5fDUl9JfA1giCZ4z9irWvPtw9/exec'; // Replace with your URL later
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwmE3LzgM4vD9j51o-xq6HJOGUwhgu8Wn8bIhpGxaJ5fDUl9JfA1giCZ4z9irWvPtw9/exec';
 
 bookingForm.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    const name = document.getElementById('name').value;
+    const name = document.getElementById('name').value.trim();
     const service = document.getElementById('service').value;
     const date = document.getElementById('date').value;
     const time = document.getElementById('time').value;
-    const location = locationInput.value;
+    const location = locationInput.value.trim();
+    const specialRequests = document.getElementById('specialRequests').value.trim();
 
-    let message = `*NEW BOOKING - NANA K'AY*%0A%0A`;
-    message += `*Name:* ${name}%0A`;
-    message += `*Service:* ${service}%0A`;
-    message += `*Date:* ${date}%0A`;
-    message += `*Time:* ${time}%0A`;
-    
-    if (service === 'Home Service') {
-        message += `*Location:* ${location}%0A`;
-    }
+    // Build WhatsApp message lines (clean, encoding-safe)
+    const lines = [
+        `*NEW BOOKING - NANA K'AY*`,
+        ``,
+        `*Name:* ${name}`,
+        `*Service:* ${service}`,
+        `*Date:* ${date}`,
+        `*Time:* ${time}`,
+    ];
+    if (service === 'Home Service') lines.push(`*Location:* ${location}`);
+    if (specialRequests) lines.push(`*Special Requests:* ${specialRequests}`);
 
     const phone = '233543258881';
-    const whatsappURL = `https://wa.me/${phone}?text=${message}`;
+    // encodeURIComponent handles apostrophes, &, #, newlines correctly
+    const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
 
-    if(scriptURL !== 'https://script.google.com/macros/s/AKfycbwmE3LzgM4vD9j51o-xq6HJOGUwhgu8Wn8bIhpGxaJ5fDUl9JfA1giCZ4z9irWvPtw9/exec') {
-        fetch(scriptURL, {
-            method: 'POST',
-            body: new FormData(bookingForm)
-        }).then(response => console.log('Sent to Sheet')).catch(error => console.error('Error', error));
-    }
+    // Send to Google Sheet (FormData automatically includes specialRequests
+    // because the textarea has name="specialRequests")
+    fetch(scriptURL, {
+        method: 'POST',
+        body: new FormData(bookingForm)
+    })
+    .then(response => console.log('Saved to Google Sheet'))
+    .catch(error => console.error('Sheet submission error:', error));
 
+    // Open WhatsApp in new tab
     window.open(whatsappURL, '_blank');
+
+    // Reset form
     bookingForm.reset();
     locationGroup.classList.add('hidden');
 });
